@@ -1,3 +1,5 @@
+local focusApp = require("focus_app")
+
 -- hs
 -- 	.loadSpoon("AppWindowSwitcher")
 -- 	:setLogLevel("debug") -- uncomment for console debug log
@@ -72,7 +74,7 @@ local function activateOrLaunch(bundleID)
 	if frontmostApp and frontmostApp:bundleID() == bundleID then
 		cycleApplicationWindows(frontmostApp)
 	else
-		hs.application.launchOrFocusByBundleID(bundleID)
+		focusApp.focus(bundleID)
 	end
 end
 
@@ -84,11 +86,11 @@ local function activateOrToggle(bundleID)
 	if frontmostApp and frontmostApp:bundleID() == bundleID then
 		local previousApp = previousApps[bundleID]
 		if previousApp then
-			previousApp:activate()
+			focusApp.back(previousApp)
 		end
 	else
 		previousApps[bundleID] = frontmostApp
-		hs.application.launchOrFocusByBundleID(bundleID)
+		focusApp.focus(bundleID)
 	end
 end
 
@@ -114,7 +116,7 @@ end)
 -- 	if frontmostApp and frontmostApp:bundleID() == "org.gnu.Emacs" then
 -- 		local previousApp = previousApps["org.gnu.Emacs"]
 -- 		if previousApp then
--- 			previousApp:activate()
+-- 			focusApp.back(previousApp)
 -- 		end
 -- 	else
 -- 		previousApps["org.gnu.Emacs"] = frontmostApp
@@ -153,7 +155,7 @@ end)
 
 -- Raawi (audiobook studio): launch it, or bring it to the front
 hs.hotkey.bind({ "alt", "shift" }, "r", function()
-	hs.application.launchOrFocusByBundleID("app.raawi.studio")
+	focusApp.focus("app.raawi.studio")
 end)
 
 hs.hotkey.bind({ "alt", "shift" }, "i", function()

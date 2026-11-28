@@ -44,6 +44,7 @@ hs.alert.defaultStyle.padding = 18
 -- ---------------------------------------------------------
 
 local menuPosition = require("menu_position")
+local focusApp = require("focus_app")
 
 require("app_switcher")
 require("move_windows")
@@ -766,12 +767,12 @@ end)
 
 -- open or focus mxiv (~/Code/mac-utils/mxiv); launched bare it shows ~/Pictures
 hs.hotkey.bind({ "alt" }, "p", function()
-	hs.application.launchOrFocusByBundleID("com.mahdi.mxiv")
+	focusApp.focus("com.mahdi.mxiv")
 end)
 
 -- open or focus VED, the vim-style text editor (~/Code/mac-utils/ved)
 hs.hotkey.bind({ "alt" }, "v", function()
-	hs.application.launchOrFocusByBundleID("com.mahdi.ved")
+	focusApp.focus("com.mahdi.ved")
 end)
 
 -- bring every open mpv window to the front (never launches mpv)
