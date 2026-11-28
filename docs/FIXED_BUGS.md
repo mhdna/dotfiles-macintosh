@@ -1,10 +1,10 @@
 # Fixed bugs
 
-## 2026-11-28: opt+w, opt+t and other app shortcuts often did nothing
+## 2026-11-28: opt+ hotkeys (opt+w, opt+t...) did nothing
 
-**Symptom:** the focus-or-launch hotkeys (opt+w Brave, opt+t Kitty, opt+a, opt+c, opt+r, opt+p, opt+v...) often failed to bring the app forward; the other hotkeys worked.
-**Cause:** they used `hs.application.launchOrFocusByBundleID` and `app:activate()`. Since macOS 14 an app may ignore an activate request from a background app like Hammerspoon, so the request was silently dropped. launchOrFocus also blocks Hammerspoon while a slow app starts. (Inferred from the setup; not reproduced from a log.)
-**Fix:** new `hammerspoon/.hammerspoon/focus_app.lua` focuses one of the app's windows through Accessibility and falls back to `open -b` (a Dock click) if the app still isn't frontmost after 150 ms; used by `app_switcher.lua`, `toggle_apps.lua` and `init.lua`. No automated test.
+**Symptom:** every hotkey with only Option (or Option+Shift) did nothing and typed its character instead (opt+t gave †); ctrl+cmd and cmd hotkeys still worked.
+**Cause:** Secure Input was stuck on, held by loginwindow (`ioreg -l -w 0 | grep SecureInput` showed its pid). While it's on, macOS withholds keystrokes from other apps, and Option-only hotkeys are among the ones it holds back. An event-tap workaround was tried and reverted: taps see nothing under Secure Input either. Not a config bug.
+**Fix:** lock the screen (ctrl+cmd+q) and log back in, which releases it. On the config side, `hammerspoon/.hammerspoon/focus_app.lua` (focus a window, fall back to `open -b`) was added while chasing this; it stays because it no longer blocks Hammerspoon while a slow app launches.
 
 ## 2026-11-05 — opt+` (Mission Control) and cmd+` did nothing
 
