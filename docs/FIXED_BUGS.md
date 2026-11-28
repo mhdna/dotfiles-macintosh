@@ -1,5 +1,11 @@
 # Fixed bugs
 
+## 2026-11-28: opt+w, opt+t and other app shortcuts often did nothing
+
+**Symptom:** the focus-or-launch hotkeys (opt+w Brave, opt+t Kitty, opt+a, opt+c, opt+r, opt+p, opt+v...) often failed to bring the app forward; the other hotkeys worked.
+**Cause:** they used `hs.application.launchOrFocusByBundleID` and `app:activate()`. Since macOS 14 an app may ignore an activate request from a background app like Hammerspoon, so the request was silently dropped. launchOrFocus also blocks Hammerspoon while a slow app starts. (Inferred from the setup; not reproduced from a log.)
+**Fix:** new `hammerspoon/.hammerspoon/focus_app.lua` focuses one of the app's windows through Accessibility and falls back to `open -b` (a Dock click) if the app still isn't frontmost after 150 ms; used by `app_switcher.lua`, `toggle_apps.lua` and `init.lua`. No automated test.
+
 ## 2026-11-05 — opt+` (Mission Control) and cmd+` did nothing
 
 **Symptom:** opt+` stopped opening Mission Control.
