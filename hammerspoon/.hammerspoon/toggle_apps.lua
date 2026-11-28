@@ -1,3 +1,5 @@
+local focusApp = require("focus_app")
+
 local lastApps = {}
 
 function toggleApp(bundleID)
@@ -6,10 +8,10 @@ function toggleApp(bundleID)
 	if app and app:isFrontmost() then
 		local lastApp = lastApps[bundleID]
 		if lastApp then
-			lastApp:activate()
+			focusApp.back(lastApp)
 		end
 	else
 		lastApps[bundleID] = hs.application.frontmostApplication()
-		hs.application.launchOrFocusByBundleID(bundleID)
+		focusApp.focus(bundleID)
 	end
 end
