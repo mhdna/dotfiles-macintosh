@@ -9,9 +9,6 @@ end
 configFileWatcher = hs.pathwatcher.new(os.getenv("HOME") .. "/.hammerspoon/", reloadConfig)
 configFileWatcher:start()
 
--- opt+ and opt+shift+ hotkeys go through an event tap (macOS drops them as hotkeys)
-require("option_hotkeys")
-
 -- opt+/ help window; loaded before anything binds a hotkey, so it sees them all
 require("keys_help")
 
