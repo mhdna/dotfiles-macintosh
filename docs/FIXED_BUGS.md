@@ -1,5 +1,11 @@
 # Fixed bugs
 
+## 2026-11-30: mpv opened the gallery instead of playing the next video
+
+**Symptom:** when a video ended, mpv paused on the playlist gallery instead of playing the next file in the folder; next/prev still worked by hand.
+**Cause:** `start_on_file_end=yes` in the playlist-view script opts. Its `eof-reached` watcher opens the gallery (and pauses) at the end of every file whenever the playlist has more than one entry, which is always true with `autocreate-playlist=filter`.
+**Fix:** set `start_on_file_end=no` in `mpv/.config/mpv/script-opts/playlist_view.conf`. The gallery still opens with g or Enter. No automated test.
+
 ## 2026-11-28: opt+ hotkeys (opt+w, opt+t...) did nothing
 
 **Symptom:** every hotkey with only Option (or Option+Shift) did nothing and typed its character instead (opt+t gave †); ctrl+cmd and cmd hotkeys still worked.
