@@ -16,9 +16,11 @@
   }
 
   /* Channel name in header */
-  [class*="callContainer"] [class*="title"],
+  /* White + difference blend: dark on light backgrounds, light on dark ones */
+  [class*="callContainer"] [class*="title"]:not([class*="overlayContainer"] *),
   [class*="callContainer"] [class*="channelName"] {
-    color: #313338 !important;
+    color: #fff !important;
+    mix-blend-mode: difference;
   }
 
   /* Light icons and text on the dark name tags */
@@ -40,13 +42,4 @@
   [class*="callContainer"] [class*="Pill"] *,
   [class*="callContainer"] [class*="Badge"] * {
     color: #fff !important;
-  }
-
-  /* Calls with a coloured/gradient channel background */
-  [class*="callContainer"] [class*="background"],
-  [class*="callContainer"] [class*="Background"],
-  [class*="callContainer"] [style*="gradient"],
-  [class*="callContainer"] [style*="background-image"] {
-    background: #f2f3f5 !important;
-    background-image: none !important;
   }
