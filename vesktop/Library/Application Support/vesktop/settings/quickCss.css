@@ -1,0 +1,22 @@
+  /* Call background */
+  [class*="callContainer"],
+  [class*="callContainer"] [class*="root"],
+  [class*="videoGrid"],
+  [class*="voiceCallWrapper"] {
+    background: #f2f3f5 !important;
+    background-color: #f2f3f5 !important;
+  }
+
+  /* Remove dark hover fade */
+  [class*="gradientTop"],
+  [class*="gradientBottom"],
+  [class*="gradientContainer"] {
+    background: none !important;
+    background-image: none !important;
+  }
+
+  /* Channel name in header */
+  [class*="callContainer"] [class*="title"],
+  [class*="callContainer"] [class*="channelName"] {
+    color: #313338 !important;
+  }
