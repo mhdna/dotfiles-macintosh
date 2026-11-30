@@ -43,3 +43,8 @@
   [class*="callContainer"] [class*="Badge"] * {
     color: #fff !important;
   }
+
+  /* Dark header icons (speaker, chat) on the light background, not on the dark call buttons */
+  [class*="callContainer"] svg:not([class*="overlayContainer"] *):not([class*="controlButton"] *):not([class*="centerButton"] *):not([class*="actionButtons"] *) {
+    color: #4e5058 !important;
+  }
