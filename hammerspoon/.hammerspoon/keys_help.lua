@@ -113,7 +113,7 @@ local GROUPS = {
 		{ { "ctrl", "cmd", "shift" }, "s", "next recording: system audio on / off" },
 		{ { "ctrl", "cmd" }, "l", "pick the save location" },
 		{ { "ctrl", "cmd" }, "i", "show recorder status" },
-		{ { "ctrl", "cmd" }, "w", "open the recorder window (vim keys)" },
+		{ { "ctrl", "cmd" }, "w", "Wi-Fi dashboard: router, devices, signal" },
 	} },
 	{ "Audio sharing (Mmix)", "#5ad1a0", {
 		{ { "ctrl", "cmd" }, "a", "open the Mmix window (vim keys)" },

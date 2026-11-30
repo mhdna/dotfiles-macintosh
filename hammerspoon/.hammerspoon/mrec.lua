@@ -71,9 +71,10 @@ bind(MODS, "v", "record/screen/toggle")
 bind(MODS_SHIFT, "m", "record/mic/toggle")
 bind(MODS_SHIFT, "s", "record/system/toggle")
 
-hs.hotkey.bind(MODS, "w", function()
-	hs.task.new("/usr/bin/open", nil, { "-g", "mrec://popup" }):start()
-end)
+-- ctrl+cmd+w now opens Mwifi (mwifi.lua); the recorder window has no hotkey for now.
+-- hs.hotkey.bind(MODS, "w", function()
+-- 	hs.task.new("/usr/bin/open", nil, { "-g", "mrec://popup" }):start()
+-- end)
 
 hs.hotkey.bind(MODS, "i", function()
 	if running() then report(0) else hs.alert.show(tr("Mrec isn't running"), 0.6) end
