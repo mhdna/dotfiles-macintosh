@@ -20,3 +20,24 @@
   [class*="callContainer"] [class*="channelName"] {
     color: #313338 !important;
   }
+
+  /* Light icons and text on the dark name tags */
+  [class*="overlayContainer"] svg,
+  [class*="overlayContainer"] [class*="title"] {
+    color: #fff !important;
+  }
+
+  /* Header pills (e.g. ACTIVE) readable on the light background */
+  [class*="callContainer"] [class*="pill"],
+  [class*="callContainer"] [class*="badge"],
+  [class*="callContainer"] [class*="Pill"],
+  [class*="callContainer"] [class*="Badge"] {
+    background: rgba(0, 0, 0, 0.6) !important;
+    color: #fff !important;
+  }
+  [class*="callContainer"] [class*="pill"] *,
+  [class*="callContainer"] [class*="badge"] *,
+  [class*="callContainer"] [class*="Pill"] *,
+  [class*="callContainer"] [class*="Badge"] * {
+    color: #fff !important;
+  }
