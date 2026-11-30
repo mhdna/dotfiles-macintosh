@@ -6,8 +6,8 @@
 --   Only a is bound for now (everything else is done from the window); the rest are
 --   commented out at the bottom and work again if you uncomment them.
 --   a  open / close the Mmix window (vim keys: j/k, h/l, tab, ⏎, s, m, c, o, n, e, q; 1–9 sounds, 0 stops)
---   1  play "Vine Boom"          2  play "Top 5 Meme 1"          (soundboard clips)
---   3  play "Wow (Eddy Wally)"   4  play "Anime Wow"             5  play "Sudden Suspense"
+--   1  play "Vine Boom"          2  play "Funny 2"               (soundboard clips)
+--   3  play "Funny 1"            4  play "Top 5 Meme 1"          5  play "Sudden Suspense"
 --   shift+a  start / stop sharing    d  mute / unmute computer audio
 --   n  mute / unmute mic             o  share only the selected apps on / off
 --   h  hear your own mic (monitor) on / off
@@ -16,14 +16,15 @@
 
 local BUNDLE = "com.mahdi.mmix"
 local STATE = os.getenv("HOME") .. "/Library/Application Support/Mmix/state.json"
+local tr = require("i18n").t
 
 local function describe(s)
-	local lines = { s.running and "● Sharing audio" or "Mmix stopped" }
-	table.insert(lines, "computer audio " .. (s.system and "on" or "muted") .. (s.only and " (selected apps only)" or ""))
-	table.insert(lines, "mic " .. (s.mic and "on" or "muted") .. (s.monitor and " (monitoring)" or ""))
-	if s.noise then table.insert(lines, "noise suppression on") end
-	if s.gain and s.gain ~= 1 then table.insert(lines, "mic volume ×" .. s.gain) end
-	if s.systemGain and s.systemGain ~= 1 then table.insert(lines, "computer volume ×" .. s.systemGain) end
+	local lines = { s.running and tr("● Sharing audio") or tr("Mmix stopped") }
+	table.insert(lines, tr("computer audio") .. " " .. (s.system and tr("on") or tr("muted")) .. (s.only and tr(" (selected apps only)") or ""))
+	table.insert(lines, tr("mic") .. " " .. (s.mic and tr("on") or tr("muted")) .. (s.monitor and tr(" (monitoring)") or ""))
+	if s.noise then table.insert(lines, tr("noise suppression on")) end
+	if s.gain and s.gain ~= 1 then table.insert(lines, tr("mic volume") .. " ×" .. s.gain) end
+	if s.systemGain and s.systemGain ~= 1 then table.insert(lines, tr("computer volume") .. " ×" .. s.systemGain) end
 	if s.error ~= "" then table.insert(lines, s.error) end
 	return table.concat(lines, "\n")
 end
@@ -41,7 +42,7 @@ end
 local function send(path, launches)
 	local wasRunning = hs.application.get(BUNDLE) ~= nil
 	if not wasRunning and not launches then
-		hs.alert.show("Mmix isn't running", 0.6)
+		hs.alert.show(tr("Mmix isn't running"), 0.6)
 		return
 	end
 	hs.task.new("/usr/bin/open", nil, { "-g", "mmix://" .. path }):start()
@@ -58,16 +59,16 @@ end)
 -- ~/Library/Application Support/Mmix/Sounds, named here without its extension.
 local function sound(name)
 	if hs.application.get(BUNDLE) == nil then
-		hs.alert.show("Mmix isn't running", 0.6)
+		hs.alert.show(tr("Mmix isn't running"), 0.6)
 		return
 	end
 	-- A distributed notification reaches Mmix in a few ms; `open mmix://…` takes ~100.
 	hs.distributednotifications.post("com.mahdi.mmix.command", "sound?name=" .. hs.http.encodeForQuery(name))
 end
 hs.hotkey.bind(MODS, "1", function() sound("Vine Boom") end)
-hs.hotkey.bind(MODS, "2", function() sound("Top 5 Meme 1") end)
-hs.hotkey.bind(MODS, "3", function() sound("Wow (Eddy Wally)") end)
-hs.hotkey.bind(MODS, "4", function() sound("Anime Wow") end)
+hs.hotkey.bind(MODS, "2", function() sound("Funny 2") end)
+hs.hotkey.bind(MODS, "3", function() sound("Funny 1") end)
+hs.hotkey.bind(MODS, "4", function() sound("Top 5 Meme 1") end)
 hs.hotkey.bind(MODS, "5", function() sound("Sudden Suspense") end)
 -- hs.hotkey.bind({ "ctrl", "cmd", "shift" }, "a", function() send("toggle", true) end)
 -- hs.hotkey.bind(MODS, "d", function() send("toggle-system") end)

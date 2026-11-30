@@ -213,7 +213,8 @@ alias gC1="git clone --depth 1"
 
 alias cd="z"
 
-alias dr="dragon-drop"
+# dr: open files in dragon-drop, detached so the terminal stays free and closing it keeps the window
+dr() { dragon-drop "$@" &>/dev/null &! }
 alias lsd="ls -d .*/ */"
 alias ls="ls -h --color=auto"
 alias ll="ls -hl --color=auto"
