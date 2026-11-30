@@ -41,3 +41,12 @@
   [class*="callContainer"] [class*="Badge"] * {
     color: #fff !important;
   }
+
+  /* Calls with a coloured/gradient channel background */
+  [class*="callContainer"] [class*="background"],
+  [class*="callContainer"] [class*="Background"],
+  [class*="callContainer"] [style*="gradient"],
+  [class*="callContainer"] [style*="background-image"] {
+    background: #f2f3f5 !important;
+    background-image: none !important;
+  }
