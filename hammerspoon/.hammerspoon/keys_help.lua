@@ -120,8 +120,8 @@ local GROUPS = {
 		{ { "ctrl", "cmd" }, "1", "play the vine boom" },
 		{ { "ctrl", "cmd" }, "2", "play the Funny 2 clip" },
 		{ { "ctrl", "cmd" }, "3", "play the Funny 1 clip" },
-		{ { "ctrl", "cmd" }, "4", "play the Top 5 Meme 1 sound" },
-		{ { "ctrl", "cmd" }, "5", "play the sudden suspense sound" },
+		{ { "ctrl", "cmd" }, "4", "play the loud Indian music sound" },
+		{ { "ctrl", "cmd" }, "5", "play the Top 5 Meme 1 sound" },
 	} },
 	{ "Live captions (Mlive)", "#3a8dff", {
 		{ { "ctrl", "cmd" }, "e", "open the Mlive window (vim keys)" },
