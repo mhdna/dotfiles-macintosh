@@ -59,4 +59,4 @@ local function openClipboard()
 	hs.urlevent.openURL("https://www.google.com/search?q=" .. hs.http.encodeForQuery(text))
 end
 
-hs.hotkey.bind({ "alt", "shift" }, "o", openClipboard)
+-- Disabled: hs.hotkey.bind({ "alt", "shift" }, "o", openClipboard)
