@@ -1,5 +1,11 @@
 # Fixed bugs
 
+## 2026-12-18: lf opened images in nsxiv instead of the default app
+
+**Symptom:** pressing l or the right arrow on an image in lf started nsxiv in XQuartz, not the app macOS opens images with.
+**Cause:** the `image/*` case of `cmd open` in `lf/.config/lf/lfrc` was written to run `nsxiv-wrapper` on the whole folder.
+**Fix:** that case now runs `open` on the selected images. Checked in a separate lf with a stand-in `open`: one image, several at once, and names with spaces and brackets. No automated test.
+
 ## 2026-11-30: mpv opened the gallery instead of playing the next video
 
 **Symptom:** when a video ended, mpv paused on the playlist gallery instead of playing the next file in the folder; next/prev still worked by hand.

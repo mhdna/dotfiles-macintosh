@@ -281,23 +281,8 @@ cmd open &{{
 			# text/org) myemacsclient $f >/dev/null 2>&1 ;;
 			# NOTE: the above is the old none application/* implementation
 			image/x-xcf) gimp $fx >/dev/null 2>&1 ;;
-			image/*)
-# open "$f"
-# pqiv --thumbnail-persistence=$HOME/.cache/pqiv/ --max-depth 1 "$PWD" 2>/dev/null
-# nsxiv-refile "$fx"
-(
-    rotdir $f | grep -i "\.\(svg\|png\|jpg\|jpeg\|gif\|webp\|tif\|ico\)\(_large\)*$" |
-        nsxiv-wrapper -aio 2>/dev/null | while read -r file; do
-            [ -z "$file" ] && continue
-            lf -remote "send select \"$file\""
-            lf -remote "send toggle"
-        done &
-    sleep 0.2
-    osascript -e 'tell application "XQuartz" to activate'
-    wait
-    osascript -e 'tell application "Kitty" to activate'
-)
-;;
+			# all selected images together, in the default app; set -f keeps names like "a [1].png" as they are
+			image/*) (set -f; open $fx) ;;
 			image/vnd.djvu|application/pdf|application/octet-stream|application/postscript|application/epub*)  zathura $fx ;; # zathura-fit-width
 			# video/x-ms-asf) mpv --profile=fast $f -quiet >/dev/null 2>&1;;
 			# audio/*|video/x-ms-asf) mpv --script-opts=layout=topbar,osc-visibility=always --profile=audio $f > /dev/null 2>&1 ;;
