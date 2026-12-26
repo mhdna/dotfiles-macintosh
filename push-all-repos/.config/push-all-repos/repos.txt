@@ -39,3 +39,4 @@
 ~/Code/leevant
 ~/Code/macwq
 ~/Code/sanawbara-inventory
+~/Code/inspo
