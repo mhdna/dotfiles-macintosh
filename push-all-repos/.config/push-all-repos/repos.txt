@@ -40,3 +40,4 @@
 ~/Code/macwq
 ~/Code/sanawbara-inventory
 ~/Code/inspo
+~/Code/searxng-server
