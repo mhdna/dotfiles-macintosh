@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bookshelf: example</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"><link rel="stylesheet" href="navidrome-style.css">
+<script>if (localStorage.theme === 'dark' || (!localStorage.theme && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark')</script></head>
+<body>
+<header class="nd-bar"><button class="nd-icon-btn" id="fold" aria-label="Toggle menu"><svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg></button><h1>Bookshelf: Books</h1>
+<button class="nd-icon-btn" id="theme" aria-label="Change theme"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button></header>
+<div class="nd-frame" id="frame"><aside class="nd-side"><nav class="nd-menu">
+<details open><summary><svg viewBox="0 0 24 24"><path d="M16.6 8.6 12 13.2 7.4 8.6 6 10l6 6 6-6z"/></svg>Books</summary>
+<a href="#" aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg>All</a>
+<a href="#"><svg viewBox="0 0 24 24"><path d="M12 17.3 18.2 21l-1.6-7L22 9.2l-7.2-.6L12 2 9.2 8.6 2 9.2 7.5 14l-1.7 7z"/></svg>Favourites</a></details>
+<a href="#"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z"/></svg>Authors</a></nav></aside>
+<main class="nd-content"><div class="nd-tools"><label class="nd-field"><span>Search</span><input type="search"></label><button class="nd-btn small">Export</button><button class="nd-btn main">Add book</button></div>
+<div class="nd-card"><div class="nd-grid" id="grid"></div></div><div class="nd-tools"><h2 style="font-size:20px;font-weight:500;margin:0">Recent loans</h2></div>
+<div class="nd-card nd-scroll"><table class="nd-table"><thead><tr><th>Title</th><th>Borrower</th><th class="num">Days</th><th></th></tr></thead><tbody>
+<tr><td>The Leopard</td><td>Rana</td><td class="num">12</td><td><button class="nd-btn small act">Return</button></td></tr>
+<tr><td>Season of Migration to the North</td><td>Karim</td><td class="num">4</td><td><button class="nd-btn small act">Return</button></td></tr></tbody></table></div></main></div>
+<script>
+const books = [['The Leopard','Lampedusa','#5d4037'],['Season of Migration to the North','Tayeb Salih','#00695c'],['Pedro Páramo','Juan Rulfo','#bf360c'],['Beirut Nightmares','Ghada Samman','#4527a0'],['The Waves','Virginia Woolf','#01579b'],['Invisible Cities','Italo Calvino','#33691e']]
+grid.innerHTML = books.map(([t,a,c]) => `<a class="nd-tile" href="#"><div class="nd-cover" style="background:${c}"><div class="nd-over">Open</div></div><b>${t}</b><small>${a}</small></a>`).join('')
+fold.onclick = () => frame.classList.toggle('folded')
+theme.onclick = () => { localStorage.theme = document.documentElement.classList.toggle('dark') ? 'dark' : 'light' }
+</script></body></html>
