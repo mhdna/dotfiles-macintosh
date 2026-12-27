@@ -41,3 +41,5 @@
 ~/Code/sanawbara-inventory
 ~/Code/inspo
 ~/Code/searxng-server
+~/Code/video-server
+~/Code/apps-page
