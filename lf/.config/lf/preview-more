@@ -1,0 +1,78 @@
+#!/bin/dash
+# lf previews that are text made by some tool: archives, audio, databases,
+# programs... and, for a file nothing else knows, what it is and its first bytes.
+# lfpreview calls this; pictures, videos, PDFs, documents and plain text never
+# get here unless they could not be read. Same arguments as lf's previewer.
+
+file=$1 width=$2 height=$3
+name=${file##*/}
+ext=$(printf %s "${name##*.}" | tr '[:upper:]' '[:lower:]')
+
+top() { head -n "$height"; }
+code() { bat --color=always --style=plain --paging=never --line-range=":$height" --language="$1"; }
+title() { printf '\033[1m%s\033[0m\n' "$1"; }
+size() { stat -f %z "$file" 2>/dev/null || /usr/bin/stat -f %z "$file"; }
+
+# Shows what the command prints, or fails when it prints nothing
+show() {
+	out=$("$@" 2>/dev/null | top)
+	[ -n "$out" ] && printf '%s\n' "$out"
+}
+
+# macOS tar reads zip, 7z, rar, iso, cpio, deb and pkg too, and stops early
+archive() { show /usr/bin/tar -tf "$file"; }
+
+unknown() {
+	title "$(file --brief "$file" | cut -c1-300)"
+	echo
+	xxd -l $((height * 16)) "$file" | cut -c1-"$width" | top
+}
+
+case $ext in
+tar | tgz | tbz | tbz2 | txz | tzst | zip | jar | war | apk | ipa | aab | whl | xpi | vsix | cbz | cbr | iso | pkg | xar | cpio | gem)
+	archive || unknown ;;
+gz | z) archive || gzip -dc "$file" 2>/dev/null | top ;;
+bz2) archive || bzip2 -dc "$file" 2>/dev/null | top ;;
+xz | lzma) archive || xz -dc "$file" 2>/dev/null | top ;;
+zst) archive || zstd -dcq "$file" 2>/dev/null | top ;;
+lz4) archive || lz4 -dcq "$file" 2>/dev/null | top ;;
+7z) archive || show 7z l -ba "$file" || unknown ;;
+rar) archive || show unrar lb "$file" || unknown ;;
+crx) show unzip -Z1 "$file" || unknown ;;
+deb | rpm | ar | a) archive || show ar t "$file" || unknown ;;
+dmg) title "Disk image"; show hdiutil imageinfo -format "$file"; unknown ;;
+
+mp3 | m4a | wav | flac | ogg | opus | aac | aiff | aif | wma | m4b)
+	show ffprobe -v error -show_entries \
+		format=duration,bit_rate:format_tags=title,artist,album,date,genre:stream=codec_name,sample_rate,channels \
+		-sexagesimal -of default=noprint_wrappers=1 "$file" | sed 's/^TAG://; s/=/: /; s/_/ /g' | awk '!/: N\/A$/' ;;
+
+csv) head -n "$height" "$file" | column -s, -t | cut -c1-"$width" ;;
+tsv) head -n "$height" "$file" | column -s "$(printf '\t')" -t | cut -c1-"$width" ;;
+html | htm) show lynx -dump -nolist -width="$width" "$file" || head -c 65536 "$file" | code html ;;
+ipynb) jq -r '.cells[] | (.source | if type == "array" then join("") else . end) + "\n"' "$file" 2>/dev/null | code python ;;
+plist | ds_store) plutil -p "$file" 2>/dev/null | code json || unknown ;;
+torrent) show transmission-show "$file" || unknown ;;
+db | sqlite | sqlite3)
+	if tables=$(sqlite3 -readonly "$file" .tables 2>/dev/null) && [ -n "$tables" ]; then
+		title Tables; printf '%s\n\n' "$tables" | top
+		sqlite3 -readonly "$file" .schema 2>/dev/null | code sql
+	else unknown; fi ;;
+
+pem | crt | cer | der)
+	show openssl x509 -noout -subject -issuer -dates -ext subjectAltName -in "$file" ||
+		{ title "$(file --brief "$file")"; grep -a -e '-----BEGIN' "$file"; } ;; # never the key itself
+p12 | pfx | gpg | pgp | sig) title "$(file --brief "$file")" ;;
+
+*)
+	kind=$(file --brief "$file")
+	case $kind in
+	Mach-O*)
+		title "$(printf %s "$kind" | head -n 1 | cut -c1-"$width")"; echo; otool -L "$file" 2>/dev/null | sed 1d | top ;;
+	SQLite*)
+		title Tables; show sqlite3 -readonly "$file" .tables ;;
+	*archive* | *compressed*) archive || unknown ;;
+	*) unknown ;;
+	esac ;;
+esac
+exit 0

@@ -7,6 +7,8 @@ set period 1
 # set previewer 'pistol'
 set previewer '~/.config/lf/preview'
 set cleaner '~/.config/lf/cleaner'
+# make the previews of nearby files before they are selected
+set preload true
 # set sixel
 set ratios 1:2:2
 set reverse true

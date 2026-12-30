@@ -1,2 +1,10 @@
-#!/bin/sh
-exec kitten icat --clear --stdin no --transfer-mode memory </dev/null >/dev/tty
+#!/bin/dash
+# Removes this lf's preview pictures from the terminal. By id range (see draw in
+# lfpreview.m), as kitty's "delete all" skips the kind of picture tmux needs.
+first=$(((${id:-0} % 16383 + 1) << 10))
+delete="_Ga=d,d=R,q=2,x=$first,y=$((first | 1023))"
+if [ -n "$TMUX" ]; then
+	printf '\033Ptmux;\033\033%s\033\033\\\033\\' "$delete" >/dev/tty
+else
+	printf '\033%s\033\\' "$delete" >/dev/tty
+fi

@@ -1,5 +1,11 @@
 # Fixed bugs
 
+## 2026-12-30: lf showed no image, video or PDF previews
+
+**Symptom:** selecting a picture, video, PDF or document in lf left the preview pane empty. Markdown could hang.
+**Cause:** `kitty_display_image` in `lf/.config/lf/preview` began with `exit 1` (since 2026-10-22), so it quit before drawing. Inside tmux, kitty's "delete all images" also skips the kind of image tmux needs, so old pictures would have stayed behind text. `glow` waited on the terminal lf was using.
+**Fix:** `lfpreview.m` draws them now (`preview` builds and runs it), `cleaner` deletes by image id range, and markdown goes to bat. `preview-more` lists archives, audio, databases, programs and unknown files. Checked by running lf in and out of tmux against kitty's own terminal engine offscreen: one picture on every picture file, none left on text. No automated test.
+
 ## 2026-12-30: nvim stayed dark when macOS switched to light mode
 
 **Symptom:** kitty and tmux followed the system's light/dark switch, nvim kept its dark theme.
