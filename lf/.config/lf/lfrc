@@ -2,7 +2,7 @@
 set shellopts '-eu'
 set ifs "\n"
 set scrolloff 10
-set icons true
+# set icons true
 set period 1
 # set previewer 'pistol'
 set previewer '~/.config/lf/preview'
