@@ -149,9 +149,7 @@ hs.hotkey.bind({ "alt", "shift" }, "v", function()
 	activateOrToggle("com.obsproject.obs-studio")
 end)
 
-hs.hotkey.bind({ "alt" }, "t", function()
-	activateOrToggle("net.kovidgoyal.kitty")
-end)
+-- opt+t (kitty) is in lfrun_window.lua
 
 -- Raawi (audiobook studio): launch it, or bring it to the front
 hs.hotkey.bind({ "alt", "shift" }, "r", function()

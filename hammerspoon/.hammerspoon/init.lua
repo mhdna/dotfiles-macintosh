@@ -608,10 +608,8 @@ end)
 -- 		end
 -- 	end
 -- end)
--- focus/launch lf-gui
-hs.hotkey.bind({ "alt" }, "r", function()
-	toggleApp("com.mahdi.lf-gui")
-end)
+-- opt+r: the lfrun window, opt+t: the terminal
+require("lfrun_window")
 
 -- disabled for now in favour of the vertical/horizontal toggles below
 -- hs.hotkey.bind({ "alt" }, "m", function()
@@ -764,7 +762,7 @@ hs.hotkey.bind({ "ctrl", "alt" }, "r", function()
 	hs.reload()
 end)
 
--- lf-gui is on opt+r (above); opt+f stays free for the shell's forward-word
+-- lfrun is on opt+r (above); opt+f stays free for the shell's forward-word
 
 -- open or focus mxiv (~/Code/mac-utils/mxiv); launched bare it shows ~/Pictures
 hs.hotkey.bind({ "alt" }, "p", function()

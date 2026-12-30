@@ -41,7 +41,7 @@ local GROUPS = {
 	{ "Apps (press again to go back)", "#82d4fc", {
 		{ { "alt" }, "t", "Kitty" },
 		{ { "alt" }, "w", "Brave" },
-		{ { "alt" }, "r", "LFGUI" },
+		{ { "alt" }, "r", "lfrun" },
 		{ { "alt" }, "v", "VED" },
 		{ { "alt" }, "p", "MXIV" },
 		{ { "alt" }, "c", "Claude" },
