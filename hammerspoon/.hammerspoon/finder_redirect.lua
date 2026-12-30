@@ -3,10 +3,10 @@
 -- browser's "Show in folder" (those call Finder directly), so this watches
 -- for new Finder windows, reads the folder (and selected file) they show,
 -- closes them and opens the same spot in lf-gui. Mounted disk images stay.
--- ctrl+opt+f turns the redirect off and on, for when you want real Finder.
+-- Off by default: Finder is the file manager. ctrl+opt+f turns it on and off.
 -- Needs permission for Hammerspoon to control Finder (macOS asks once).
 local lfGui = "com.mahdi.lf-gui"
-local enabled = true
+local enabled = false
 local tr = require("i18n").t
 
 -- Returns the selected item if it's inside the window's folder, else the
