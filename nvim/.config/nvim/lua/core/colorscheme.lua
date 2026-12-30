@@ -462,7 +462,7 @@ function GruberDarker()
 end
 
 function M.Dark()
-	vim.cmd("set bg=dark") -- to avoid trouble
+	vim.cmd("set bg=dark") -- pins it: nvim stops following the system theme
 	-- hybrid()
 	-- minimal()
 	-- termpot()
@@ -508,7 +508,21 @@ function M.Light()
 	-- vim.api.nvim_set_hl(0, "Normal", { bg = "#fefee9" })
 end
 
+-- Follow the system's light/dark theme. Nvim asks the terminal for its background
+-- colour, sets 'background' from it and reloads the colorscheme when it changes
+-- (kitty and tmux report the change). It stops doing that as soon as 'background'
+-- is set by hand, so don't "set bg=..." here; M.Light() and M.Dark() pin one.
+function M.Auto()
+	vim.api.nvim_create_autocmd("ColorScheme", {
+		group = vim.api.nvim_create_augroup("theme-follow-system", { clear = true }),
+		pattern = "gruvbox",
+		callback = RemoveBackground, -- the reload brings gruvbox's own background back
+	})
+	Gruvbox()
+end
+
 -- M.Light()
-M.Dark()
+-- M.Dark()
+M.Auto()
 
 return M

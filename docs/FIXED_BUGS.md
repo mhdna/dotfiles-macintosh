@@ -1,5 +1,11 @@
 # Fixed bugs
 
+## 2026-12-30: nvim stayed dark when macOS switched to light mode
+
+**Symptom:** kitty and tmux followed the system's light/dark switch, nvim kept its dark theme.
+**Cause:** `M.Dark()` in `nvim/.config/nvim/lua/core/colorscheme.lua` ran `set bg=dark`. Nvim follows the terminal's background by itself, but stops once 'background' is set by hand.
+**Fix:** the new `M.Auto()` loads gruvbox without setting 'background', and a `ColorScheme` autocommand clears gruvbox's own background after each reload. Checked in a separate tmux server by switching its theme files dark, light, dark with nvim open. No automated test.
+
 ## 2026-12-18: lf opened images in nsxiv instead of the default app
 
 **Symptom:** pressing l or the right arrow on an image in lf started nsxiv in XQuartz, not the app macOS opens images with.
