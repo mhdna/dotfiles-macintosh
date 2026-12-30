@@ -39,9 +39,9 @@ set info size
 set promptfmt "%u@%h:%d%f"
 # set statfmt "%p| %c| %u| %g| %S| %t| -> %l"
 # set borderfmt        "\033[0m"
-# the cursor row: yellow, as no kind of file in the colors file uses it
-set cursoractivefmt  "\033[1;38;5;16;48;5;226m"
-set cursorparentfmt  "\033[38;5;16;48;5;228m"
+# the cursor row: soft grey, readable in the light and dark themes
+set cursoractivefmt  "\033[38;5;16;48;5;250m"
+set cursorparentfmt  "\033[38;5;16;48;5;250m"
 set cursorpreviewfmt "\033[4m"
 # set errorfmt         "\033[7;31;47m"
 # set numberfmt        ""
