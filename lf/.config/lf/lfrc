@@ -2,7 +2,7 @@
 set shellopts '-eu'
 set ifs "\n"
 set scrolloff 10
-# set icons
+set icons true
 set period 1
 # set previewer 'pistol'
 set previewer '~/.config/lf/preview'
@@ -39,9 +39,10 @@ set info size
 set promptfmt "%u@%h:%d%f"
 # set statfmt "%p| %c| %u| %g| %S| %t| -> %l"
 # set borderfmt        "\033[0m"
-# set cursoractivefmt  "\033[7m"
-# set cursorparentfmt  "\033[7m"
-# set cursorpreviewfmt "\033[4m"
+# the cursor row: yellow, as no kind of file in the colors file uses it
+set cursoractivefmt  "\033[1;38;5;16;48;5;226m"
+set cursorparentfmt  "\033[38;5;16;48;5;228m"
+set cursorpreviewfmt "\033[4m"
 # set errorfmt         "\033[7;31;47m"
 # set numberfmt        ""
 # set rulerfmt         "%a  |%p  | %m | %c | %s | %f   |%i/%t"

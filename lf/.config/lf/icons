@@ -1,77 +1,197 @@
-di	📁
-fi	📃
-tw	🤝
-ow	📂
-ln	⛓
-or	❌
-ex	🎯
-*.txt	✍
-*.mom	✍
-*.me	✍
-*.ms	✍
-*.avif	🖼
-*.png	🖼
-*.webp	🖼
-*.ico	🖼
-*.jpg	📸
-*.jpe	📸
-*.jpeg	📸
-*.gif	🖼
-*.svg	🗺
-*.tif	🖼
-*.tiff	🖼
-*.xcf	🖌
-*.html	🌎
-*.xml	📰
-*.gpg	🔒
-*.css	🎨
-*.pdf	📚
-*.djvu	📚
-*.epub	📚
-*.csv	📓
-*.xlsx	📓
-*.tex	📜
-*.md	📘
-*.r	    📊
-*.R	    📊
-*.rmd	📊
-*.Rmd	📊
-*.m	    📊
-*.mp3	🎵
-*.opus	🎵
-*.ogg	🎵
-*.m4a	🎵
-*.flac	🎼
-*.wav	🎼
-*.mkv	🎥
-*.mp4	🎥
-*.webm	🎥
-*.mpeg	🎥
-*.avi	🎥
-*.mov	🎥
-*.mpg	🎥
-*.wmv	🎥
-*.m4b	🎥
-*.flv	🎥
-*.zip	📦
-*.rar	📦
-*.7z	📦
-*.tar	📦
-*.z64	🎮
-*.v64	🎮
-*.n64	🎮
-*.gba	🎮
-*.nes	🎮
-*.gdi	🎮
-*.1	    ℹ
-*.nfo	ℹ
-*.info	ℹ
-*.log	📙
-*.iso	📀
-*.img   📀
-*.bib   🎓
-*.ged   👪
-*.part  💔
-*.torrent 🔽
-*.jar   ♨
-*.java	♨
+# Icons by kind of file (Nerd Font glyphs). Colours are in the colors file.
+
+di		# folder
+tw		# folder
+ow		# folder
+st		# folder
+ln		# link
+or		# broken link
+ex		# program or script
+fi		# any other file
+
+# Video
+*.mov	
+*.mp4	
+*.mkv	
+*.webm	
+*.avi	
+*.mpg	
+*.mpeg	
+*.wmv	
+*.flv	
+*.m4v	
+*.vob	
+*.ogv	
+*.3gp	
+
+# Audio
+*.mp3	
+*.m4a	
+*.wav	
+*.flac	
+*.ogg	
+*.opus	
+*.aac	
+*.aiff	
+*.aif	
+*.wma	
+*.m4b	
+*.mid	
+*.midi	
+
+# Images
+*.png	
+*.jpg	
+*.jpeg	
+*.jpe	
+*.gif	
+*.webp	
+*.avif	
+*.heic	
+*.heif	
+*.ico	
+*.tif	
+*.tiff	
+*.bmp	
+*.svg	
+*.raw	
+*.cr2	
+*.xcf	
+*.psd	
+*.icns	
+
+# Text and notes
+*.txt	
+*.md	
+*.org	
+*.rst	
+*.log	
+*.me	
+*.tex	
+*.mom	
+*.ms	
+*.srt	
+*.vtt	
+
+# PDF and books
+*.pdf	
+*.epub	
+*.djvu	
+*.mobi	
+*.azw3	
+
+# Office documents
+*.doc	
+*.docx	
+*.odt	
+*.rtf	
+*.pages	
+*.ppt	
+*.pptx	
+*.odp	
+*.key	
+
+# Tables
+*.csv	
+*.tsv	
+*.xls	
+*.xlsx	
+*.ods	
+*.numbers	
+
+# Archives and disk images
+*.zip	
+*.rar	
+*.7z	
+*.tar	
+*.gz	
+*.tgz	
+*.bz2	
+*.xz	
+*.zst	
+*.dmg	
+*.iso	
+*.pkg	
+*.apk	
+*.deb	
+*.jar	
+
+# Code
+*.go	
+*.py	
+*.js	
+*.ts	
+*.tsx	
+*.jsx	
+*.mjs	
+*.vue	
+*.svelte	
+*.c	
+*.h	
+*.cpp	
+*.hpp	
+*.cc	
+*.rs	
+*.java	
+*.kt	
+*.dart	
+*.swift	
+*.lua	
+*.rb	
+*.php	
+*.sh	
+*.zsh	
+*.bash	
+*.fish	
+*.vim	
+*.html	
+*.htm	
+*.css	
+*.scss	
+*.sql	
+*.r	
+*.R	
+*.rmd	
+*.m	
+
+# Settings and data
+*.json	
+*.yaml	
+*.yml	
+*.toml	
+*.ini	
+*.conf	
+*.cfg	
+*.plist	
+*.xml	
+*.env	
+*.lock	
+*.mod	
+*.sum	
+
+# Databases
+*.db	
+*.sqlite	
+*.sqlite3	
+
+# Fonts
+*.ttf	
+*.otf	
+*.woff	
+*.woff2	
+
+# Keys and secrets
+*.gpg	
+*.pem	
+*.crt	
+*.cer	
+*.p12	
+
+# Unfinished downloads and backups
+*.part	
+*.crdownload	
+*.aria2	
+*.ytdl	
+*.bak	
+*.tmp	
+*.swp	
