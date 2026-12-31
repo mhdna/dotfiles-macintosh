@@ -88,7 +88,10 @@
   background. Same for a chip you are asked to restyle: "no bg, just fg" is the default.
 - If a real control needs a chip shape (a removable filter, a toggle), say so and ask first.
 
-## Token economy
+## Token economy (PAUSED)
+
+**Paused by Mahdi on 2026-12-31, until he says to turn it back on. Ignore every rule in this
+section while this note is here. To turn it back on, delete this note and "(PAUSED)" above.**
 
 - The prompt cache expires after about 5 minutes idle. Never leave a turn waiting on something open-ended: every Bash call gets an explicit `timeout`, and long jobs run in the background.
 - Replies must be quick to read and answer: at most one short paragraph, no walls of text. Put detail in files or commits, not chat.
