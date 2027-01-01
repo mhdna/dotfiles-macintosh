@@ -51,6 +51,20 @@
   (with the date) when it ships.
 - Don't build ideas from this file unless I ask.
 
+## Keep a development log of what I asked and why
+
+- Every project keeps a `docs/DEVELOPMENT_LOG.md` (make it if it isn't there), so the next Claude
+  knows what I want and how I think about the project, not only what the code does. At the end of
+  each piece of work, add an entry in the same commit, newest first.
+- Each entry is short: the date and a title, then **Asked** (what I asked for, in my own words
+  where they matter), **Why** (the reason I gave, or what I was after), **Decided** (what we chose,
+  and what I turned down or undid, with my reason) and **Done** (what changed, with the files or
+  commits). Add **For next time** when the work taught a rule to keep ("he wants X, never Y").
+- When I correct something or change my mind, write it in the entry, and update the older entry's
+  **Decided** line so nobody follows the old choice. A rule that holds for the whole project also
+  goes into the project's own notes (its CLAUDE.md or taste file) if it has them.
+- Read this log before starting work in a project, together with its CLAUDE.md.
+
 ## Keep the changelog current
 
 - Every change a user could notice (a feature, a fix, a behaviour change, a layout tweak, an
