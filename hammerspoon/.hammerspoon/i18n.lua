@@ -57,7 +57,7 @@ local FR = {
 	[" left"] = " restant",
 	["preset"] = "préréglage",
 
-	-- mrec, mmix, mcam, always_on_top, finder_redirect, app_menu, file_search
+	-- mrec, mmix, mcam, always_on_top, app_menu, file_search
 	["● Recording"] = "● Enregistrement",
 	["‖ Paused"] = "‖ En pause",
 	["Mrec stopped"] = "Mrec arrêté",
@@ -87,8 +87,6 @@ local FR = {
 	["is yabai running?"] = "yabai est-il lancé ?",
 	["Always on top: on"] = "Toujours au premier plan : activé",
 	["Always on top: off"] = "Toujours au premier plan : désactivé",
-	["Finder → lf-gui: on"] = "Finder → lf-gui : activé",
-	["Finder → lf-gui: off (Finder works normally)"] = "Finder → lf-gui : désactivé (Finder fonctionne normalement)",
 	["Open application..."] = "Ouvrir une application...",
 	["Find files   (↩ open · ⌘↩ reveal · ⌥↩ copy path)"] = "Chercher des fichiers   (↩ ouvrir ; ⌘↩ afficher ; ⌥↩ copier le chemin)",
 
@@ -167,7 +165,6 @@ local FR = {
 	["show the desktop (again to bring windows back)"] = "afficher le bureau (encore pour revenir aux fenêtres)",
 	["reload Hammerspoon"] = "recharger Hammerspoon",
 	["open what's in the clipboard (link, path, or search)"] = "ouvrir le contenu du presse-papiers (lien, chemin ou recherche)",
-	["Finder → LFGUI redirect on/off"] = "redirection Finder → LFGUI activée / désactivée",
 	["Terminal at Finder's folder"] = "Terminal dans le dossier du Finder",
 	["auto-press F+X on/off"] = "appui automatique F+X activé / désactivé",
 	["Other"] = "Autres",

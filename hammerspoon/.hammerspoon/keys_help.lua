@@ -147,7 +147,6 @@ local GROUPS = {
 	{ "Hammerspoon & misc", "#d0d0d0", {
 		{ { "alt", "shift" }, "d", "show the desktop (again to bring windows back)" },
 		{ { "ctrl", "alt" }, "r", "reload Hammerspoon" },
-		{ { "ctrl", "alt" }, "f", "Finder → LFGUI redirect on/off" },
 		{ { "cmd", "alt" }, "t", "Terminal at Finder's folder" },
 		{ { "cmd", "alt" }, "r", "auto-press F+X on/off" },
 	} },
