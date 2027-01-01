@@ -1,10 +1,7 @@
-# ── Homebrew must be initialised FIRST so all tools are available ─────────────
-# This must come before sourcing zprofile (which may call brew/gdircolors/etc.)
-if [[ -x /opt/homebrew/bin/brew ]]; then
-    eval "$(/opt/homebrew/bin/brew shellenv)"
-fi
-
-source "$HOME/.zprofile"
+# ── Environment ───────────────────────────────────────────────────────────────
+# A login shell has just read .zprofile; any other shell reads it here.
+(( ${+_zprofile_done} )) || source "$HOME/.zprofile"
+unset _zprofile_done
 
 # ── Shell options ──────────────────────────────────────────────────────────────
 unset MAILCHECK          # disable "you have new mail" noise
@@ -31,7 +28,19 @@ autoload -Uz compinit
 zstyle ':completion:*' menu select
 zstyle ':completion:*' completer _expand_alias _complete _ignored
 zmodload zsh/complist
-compinit
+# The full check takes 50 ms or more, so only do it when a completion folder changed since the last one.
+_dump=$HOME/.zcompdump
+_stale=0
+[[ -s $_dump ]] || _stale=1
+for _d in $fpath; do [[ $_d -nt $_dump ]] && _stale=1; done
+if (( _stale )); then
+    compinit -d $_dump
+    touch $_dump
+    zcompile $_dump
+else
+    compinit -C -d $_dump
+fi
+unset _dump _stale _d
 _comp_options+=(globdots)    # include hidden files in completion
 
 autoload -U select-word-style
@@ -140,7 +149,7 @@ fi
 
 # ── Plugins ───────────────────────────────────────────────────────────────────
 # zsh-autosuggestions via Homebrew
-_autosug="$(brew --prefix 2>/dev/null)/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+_autosug="$BREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
 [[ -f "$_autosug" ]] && source "$_autosug"
 unset _autosug
 
@@ -155,8 +164,9 @@ source "$HOME/.config/zsh/zsh-wakatime/zsh-wakatime.plugin.zsh" 2>/dev/null
 [[ -f "$HOME/.p10k.zsh" ]] && source "$HOME/.p10k.zsh"
 
 # ── Tool initialisations ──────────────────────────────────────────────────────
-eval "$(atuin init zsh)"
-eval "$(zoxide init zsh)"
+# atuin and zoxide, from the cache .zprofile keeps (see startup-cache.zsh)
+source "$_cache_init"
+unset _cache_init
 
 # ── pnpm ──────────────────────────────────────────────────────────────────────
 export PNPM_HOME="$XDG_DATA_HOME/pnpm"

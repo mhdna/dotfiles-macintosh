@@ -78,31 +78,50 @@ export GEM_HOME="$XDG_DATA_HOME/gem/ruby/3.3.0/bin/"
 # export ftp_proxy=$http_proxy
 # export rsync_proxy=$http_proxy
 
-eval $(gdircolors ~/.dircolors)
+# ── Homebrew, Java and PATH ───────────────────────────────────────────────────
+# Nothing here starts a program: the slow answers come from a cache that startup-cache.zsh writes,
+# again whenever Homebrew, Java or these files changed.
+typeset -gU path manpath    # never list a folder twice, also in shells inside shells
+export MANPATH FPATH
 
-BREW_BIN="/usr/local/bin/brew"
-if [ -f "/opt/homebrew/bin/brew" ]; then
-    BREW_BIN="/opt/homebrew/bin/brew"
-fi
+BREW_PREFIX=/opt/homebrew
+[[ -x $BREW_PREFIX/bin/brew ]] || BREW_PREFIX=/usr/local
+export BREW_PREFIX
+export HOMEBREW_PREFIX=$BREW_PREFIX HOMEBREW_CELLAR=$BREW_PREFIX/Cellar HOMEBREW_REPOSITORY=$BREW_PREFIX
+[[ $INFOPATH == *$BREW_PREFIX/share/info* ]] || export INFOPATH="$BREW_PREFIX/share/info:${INFOPATH:-}"
+fpath=($BREW_PREFIX/share/zsh/site-functions ${fpath:#$BREW_PREFIX/share/zsh/site-functions})
+path=($BREW_PREFIX/bin $BREW_PREFIX/sbin $path)
 
-if type "${BREW_BIN}" &> /dev/null; then
-    export BREW_PREFIX="$("${BREW_BIN}" --prefix)"
-    for bindir in "${BREW_PREFIX}/opt/"*"/libexec/gnubin"; do export PATH=$bindir:$PATH; done
-    for bindir in "${BREW_PREFIX}/opt/"*"/bin"; do export PATH=$bindir:$PATH; done
-    for mandir in "${BREW_PREFIX}/opt/"*"/libexec/gnuman"; do export MANPATH=$mandir:$MANPATH; done
-    for mandir in "${BREW_PREFIX}/opt/"*"/share/man/man1"; do export MANPATH=$mandir:$MANPATH; done
-fi
+_cache_env=$XDG_CACHE_HOME/zsh/startup-env.zsh
+_cache_init=$XDG_CACHE_HOME/zsh/startup-init.zsh
+_cache_script=$XDG_CONFIG_HOME/zsh/startup-cache.zsh
+for _f in $_cache_script $HOME/.zprofile $HOME/.dircolors $HOME/bin $BREW_PREFIX/opt $BREW_PREFIX/bin \
+    /Library/Java/JavaVirtualMachines $HOME/Library/Java/JavaVirtualMachines; do
+    if [[ ! -s $_cache_env || ! -s $_cache_init || $_f -nt $_cache_env ]]; then
+        source $_cache_script
+        _startup_cache_build $_cache_env $_cache_init $BREW_PREFIX
+        unfunction _startup_cache_build
+        break
+    fi
+done
+source $_cache_env
+
+path=($_cached_path $path)
+manpath=($_cached_manpath $manpath "")    # the empty one keeps the system's own manuals
 
 export HOMEBREW_NO_AUTO_UPDATE=1
 
 export WAKA_PATH="$HOME/.wakatime"
 
-# -H for it to not treat symlinks as the dst, but the directories that they point to
-export PATH="$PATH:$(gfind -H $HOME/bin $HOME/bin -type d -printf ":%p"):$NPM_PATH/bin:$GOPATH/bin:$CARGO_HOME/bin:$JAVA_HOME/bin:$LSP_SERVERS_PATH:$PHP_COMPOSER_PATH:$GEM_HOME:/usr/local/bin/:$WAKA_PATH"
-export JAVA_HOME=$(/usr/libexec/java_home)
-export PATH=$JAVA_HOME/bin:$PATH
+path=($path $_cached_bin_dirs $NPM_PATH/bin $GOPATH/bin $CARGO_HOME/bin $JAVA_HOME/bin $LSP_SERVERS_PATH
+    $PHP_COMPOSER_PATH $GEM_HOME /usr/local/bin/ $WAKA_PATH)
+export JAVA_HOME=$_cached_java
+path=($JAVA_HOME/bin $path)
+unset _f _cache_env _cache_script _cached_path _cached_manpath _cached_java _cached_bin_dirs
 # setsid -f mailsync >/dev/null 2>&1&
 
+# Linux only: none of these programs exist on a Mac
+if [[ $OSTYPE == linux* ]]; then
 # Start graphical server on user's current tty if not already running and put the outputs into ~/.local/share/xorg/
 # use exec to automatically close the shell when the X11 server gets killed
 [ "$(tty)" = "/dev/tty1" ] && ! pidof -s Xorg >/dev/null 2>&1 && startx "$XINITRC" # to close tty after logging out use `exec` before startx
@@ -113,6 +132,10 @@ export PATH=$JAVA_HOME/bin:$PATH
 # Switch escape and caps if tty and no passwd required and keyd isn't installed:
 # ! command -v keyd > /dev/null 2>&1 && sudo -n loadkeys ${XDG_CONFIG_HOME:-$HOME}/.ttymaps.kmap 2> /dev/null
 sudo -n loadkeys ${XDG_CONFIG_HOME:-$HOME}/.ttymaps.kmap 2> /dev/null
+fi
 
 # Created by `pipx` on 2026-07-04 15:47:14
-export PATH="$PATH:/Users/mahdi/.local/bin"
+path+=("$HOME/.local/bin")
+
+# .zshrc reads this file too, for shells that are not login shells. This tells it not to do it twice.
+_zprofile_done=1
